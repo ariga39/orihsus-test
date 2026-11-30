@@ -24,7 +24,7 @@ orihsus --config /etc/orihsus/config.yaml
 
 Print the package version and the seven-character commit captured at build time with `orihsus --version` (or `-V`). Builds without an available Git checkout report `commit unknown`.
 
-Production setup, including nginx TLS termination, the dedicated user, systemd sandbox, and audit permissions, is documented in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). The unit file is [deploy/orihsus.service](deploy/orihsus.service).
+Production setup, including nginx TLS termination, the dedicated user, systemd sandbox, and audit permissions, is documented in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). The unit file is [deploy/orihsus.service](deploy/orihsus.service). For a fresh installation, follow the [Deployment checklist](docs/DEPLOYMENT.md#deployment-checklist).
 
 ## Configuration
 
