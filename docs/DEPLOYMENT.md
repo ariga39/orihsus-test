@@ -2,6 +2,12 @@
 
 orihsus is an internal HTTP service. It binds to `127.0.0.1:8080`; nginx is the only public listener and owns TLS, HTTP/2, public rate limiting, and the access logs used by fail2ban.
 
+## Deployment checklist
+
+- [Install the binary and configuration](#2-install-the-binary-and-configuration).
+- [Front it with the recommended reverse proxy](#4-reverse-proxy-recommendation).
+- [Follow the upgrade and rollback procedure](#9-upgrade-and-rollback).
+
 ## 1. Create the service account and directories
 
 ```bash
