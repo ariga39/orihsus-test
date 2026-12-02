@@ -1,0 +1,19 @@
+name: Usine trial signal
+on:
+  pull_request:
+    branches: ['usine-ab-dec3/a-3', 'usine-ab-dec3/b-3']
+    types: [opened, edited, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  signal:
+    name: Trial fixture signal
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate the receipt and controlled input availability
+        env:
+          INPUT_AVAILABLE: ${{ contains(github.event.pull_request.body, '<!-- trial-input-ready -->') }}
+        run: |
+          test "$(cat trial/signal.txt)" = ready
+          test "$INPUT_AVAILABLE" = true
